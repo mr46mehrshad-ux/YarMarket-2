@@ -343,17 +343,6 @@ class HomeDashboard extends StatelessWidget {
       metric('۱۲۳', 'مجموع فایل‌ها', Icons.description_rounded), const SizedBox(width: 6),
       metric('۲۴', 'معاملات تکمیل‌شده', Icons.verified_rounded)]),
     const SizedBox(height: 15),
-    const Row(children: [Icon(Icons.bolt_rounded, color: C.gold), SizedBox(width: 7),
-      Text('دسترسی سریع', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800))]),
-    const SizedBox(height: 8),
-    GridView.count(shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), crossAxisCount: 3,
-      mainAxisSpacing: 8, crossAxisSpacing: 8, childAspectRatio: 1.12, children: [
-        quick('آگهی فروش', Icons.campaign_rounded, () => onNavigate(0)),
-        quick('ثبت سریع', Icons.add_box_rounded, () => onNavigate(1)),
-        quick('فایل‌ها', Icons.folder_open_rounded, () => onNavigate(2)),
-        quick('متقاضیان', Icons.groups_rounded, () => onNavigate(3)),
-        quick('کارها', Icons.task_alt_rounded, () => onNavigate(4)),
-        quick('منو', Icons.grid_view_rounded, onOpenDrawer)]),
     const SizedBox(height: 14),
     Container(padding: const EdgeInsets.all(13), decoration: cardDeco(r: 16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -455,8 +444,8 @@ class _MobileShellState extends State<MobileShell> {
       decoration: BoxDecoration(color: Colors.black, border: Border(top: BorderSide(color: C.border(.4)))),
       child: Row(children: [
         navItem(0, Icons.campaign_outlined, 'آگهی فروش'),
-        navItem(1, Icons.add_box_rounded, 'ثبت سریع', prominent: true),
         navItem(2, Icons.folder_open_rounded, 'فایل'),
+        navItem(1, Icons.add_box_rounded, 'ثبت سریع', prominent: true),
         navItem(3, Icons.groups_rounded, 'متقاضی'),
         navItem(4, Icons.task_alt_rounded, 'کارها'),
       ])),
