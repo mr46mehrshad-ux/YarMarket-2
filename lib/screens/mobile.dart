@@ -416,7 +416,7 @@ class _TasksPageState extends State<TasksPage> {
           activeColor: C.gold, checkColor: Colors.black, title: Text(labels[i], style: const TextStyle(fontSize: 13)),
           subtitle: Text(i == 0 ? 'امروز · ۱۰:۳۰' : '۱۴۰۳/۰۹/' + fa(i + 3), style: const TextStyle(color: C.sub, fontSize: 11)),
           secondary: const Icon(Icons.notifications_none_rounded, color: C.gold)))),
-    )),
+    ),
   ]));
 }
 
