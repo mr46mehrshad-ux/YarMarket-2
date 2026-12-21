@@ -59,12 +59,12 @@ class SplashScreen extends StatelessWidget {
 }
 
 // ───────────── Sales ─────────────
-class SalesPage extends StatelessWidget {
-  const SalesPage({super.key});
+class FilesPage extends StatelessWidget {
+  const FilesPage({super.key});
   @override
   Widget build(BuildContext context) => SafeArea(
         child: Column(children: [
-          const TopBar('فروش', trailing: Icons.shopping_bag_outlined),
+          const TopBar('فایل‌ها', trailing: Icons.folder_open_rounded),
           const SearchField('جستجو در املاک...'),
           const SizedBox(height: 10),
           const ChipsRow(['همه', 'مقاله', 'زمین', 'ویلا', 'آپارتمان']),
@@ -74,89 +74,6 @@ class SalesPage extends StatelessWidget {
                   children: [for (final l in listings) ListingCard(l)])),
         ]),
       );
-}
-
-// ───────────── Map ─────────────
-class MapPage extends StatelessWidget {
-  const MapPage({super.key});
-  @override
-  Widget build(BuildContext context) {
-    final pins = const [
-      Offset(.15, .08), Offset(.45, .06), Offset(.80, .12), Offset(.10, .24),
-      Offset(.55, .24), Offset(.35, .35), Offset(.85, .38), Offset(.20, .46),
-      Offset(.62, .48), Offset(.88, .54), Offset(.48, .62), Offset(.28, .70),
-    ];
-    return SafeArea(
-      child: Column(children: [
-        const TopBar('نقشه املاک',
-            leading: Icons.arrow_back_ios_new_rounded,
-            trailing: Icons.refresh_rounded),
-        const SearchField('جستجو در نقشه...'),
-        const SizedBox(height: 10),
-        const ChipsRow(['فروش', 'آپارتمان', 'ویلا', 'زمین', 'تفصیلی']),
-        const SizedBox(height: 10),
-        Expanded(
-          child: Container(
-            margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-            decoration: cardDeco(),
-            clipBehavior: Clip.antiAlias,
-            child: LayoutBuilder(builder: (ctx, c) {
-              return Stack(children: [
-                Positioned.fill(
-                    child: Image.asset('assets/images/map.jpg', fit: BoxFit.cover)),
-                for (final p in pins)
-                  Positioned(
-                    left: p.dx * c.maxWidth,
-                    top: p.dy * c.maxHeight,
-                    child: Container(
-                      width: 30,
-                      height: 30,
-                      decoration: BoxDecoration(
-                          color: Colors.black,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: C.gold, width: 2)),
-                      child: const Icon(Icons.home_rounded, color: C.gold, size: 16),
-                    ),
-                  ),
-                Positioned(
-                  left: 10,
-                  right: 10,
-                  bottom: 10,
-                  child: Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(.88),
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: C.border())),
-                    child: Row(children: [
-                      ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: Image.asset('assets/images/ad1.jpg',
-                              width: 56, height: 56, fit: BoxFit.cover)),
-                      const SizedBox(width: 10),
-                      const Expanded(
-                          child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                            Text('آپارتمان در گلسار',
-                                style: TextStyle(
-                                    fontWeight: FontWeight.w700, fontSize: 13)),
-                            SizedBox(height: 3),
-                            Text('۱۴,۸۰۰,۰۰۰,۰۰۰ تومان',
-                                style:
-                                    TextStyle(color: C.goldLight, fontSize: 12)),
-                          ])),
-                      const Icon(Icons.bookmark_border_rounded, color: C.gold),
-                    ]),
-                  ),
-                ),
-              ]);
-            }),
-          ),
-        ),
-      ]),
-    );
-  }
 }
 
 // ───────────── Applicants ─────────────
@@ -368,78 +285,192 @@ class AppDrawer extends StatelessWidget {
       );
 }
 
-// ───────────── Mobile shell (bottom nav) ─────────────
+// ───────────── Mobile dashboard ─────────────
+class HomeDashboard extends StatelessWidget {
+  final VoidCallback onOpenDrawer;
+  final ValueChanged<int> onNavigate;
+  const HomeDashboard({super.key, required this.onOpenDrawer, required this.onNavigate});
+  Widget metric(String value, String label, IconData icon) => Expanded(
+    child: Container(padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+      decoration: cardDeco(r: 14, fill: C.card2),
+      child: Column(children: [Icon(icon, color: C.goldLight, size: 24), const SizedBox(height: 7),
+        Text(value, style: const TextStyle(color: C.goldLight, fontSize: 18, fontWeight: FontWeight.w800)),
+        Text(label, textAlign: TextAlign.center, style: const TextStyle(color: C.sub, fontSize: 9))])));
+  Widget quick(String label, IconData icon, VoidCallback tap) => GestureDetector(onTap: tap,
+    child: Container(decoration: cardDeco(r: 13, glow: true, fill: C.card2),
+      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+        Icon(icon, color: C.goldLight, size: 27), const SizedBox(height: 6),
+        Text(label, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700))])));
+  @override
+  Widget build(BuildContext context) => SafeArea(child: ListView(padding: const EdgeInsets.fromLTRB(14, 8, 14, 16), children: [
+    Row(children: [
+      IconButton(onPressed: onOpenDrawer, icon: const Icon(Icons.menu_rounded, color: C.gold)), const Spacer(),
+      const Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+        GoldText('یارمارکت', size: 22), Text('مدیریت هوشمند املاک', style: TextStyle(color: C.sub, fontSize: 10))]),
+      const SizedBox(width: 9), Container(width: 40, height: 40, decoration: const BoxDecoration(shape: BoxShape.circle, gradient: goldGradient),
+        child: const Icon(Icons.home_work_rounded, color: Colors.black)), const SizedBox(width: 8),
+      const Icon(Icons.notifications_none_rounded, color: C.gold)]),
+    const SizedBox(height: 10),
+    Container(height: 166, decoration: cardDeco(r: 18), clipBehavior: Clip.antiAlias,
+      child: Stack(fit: StackFit.expand, children: [
+        Image.asset('assets/images/banner.jpg', fit: BoxFit.cover),
+        Container(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.centerLeft, end: Alignment.centerRight,
+          colors: [Colors.black.withOpacity(.08), Colors.black.withOpacity(.88)]))),
+        const Padding(padding: EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.end,
+          mainAxisAlignment: MainAxisAlignment.center, children: [
+            GoldText('به یارمارکت خوش آمدید', size: 20), SizedBox(height: 7),
+            Text('مدیریت هوشمند املاک، ارتباط بهتر، معاملات مطمئن', textAlign: TextAlign.right,
+              style: TextStyle(fontSize: 11, color: C.text))]))])),
+    const SizedBox(height: 12),
+    Container(padding: const EdgeInsets.all(14), decoration: cardDeco(r: 17, glow: true, fill: C.card2),
+      child: Row(children: [
+        const Icon(Icons.workspace_premium_rounded, color: C.goldLight, size: 34), const SizedBox(width: 9),
+        const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+          Text('پنل شما', style: TextStyle(color: C.sub, fontSize: 10)),
+          Text('ویژه - حرفه‌ای', style: TextStyle(color: C.goldLight, fontSize: 14, fontWeight: FontWeight.w800))])),
+        const SizedBox(width: 8), const Column(children: [
+          Text('۱۳', style: TextStyle(color: C.goldLight, fontSize: 23, fontWeight: FontWeight.w900)),
+          Text('روز باقی‌مانده', style: TextStyle(color: C.sub, fontSize: 9))]),
+        const SizedBox(width: 9), Container(padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+          decoration: BoxDecoration(gradient: goldGradient, borderRadius: BorderRadius.circular(9)),
+          child: const Text('ارتقا', style: TextStyle(color: Colors.black, fontSize: 10, fontWeight: FontWeight.w800)))])),
+    const SizedBox(height: 15),
+    const Row(children: [Icon(Icons.bar_chart_rounded, color: C.gold), SizedBox(width: 7),
+      Text('آمار کلی', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800))]),
+    const SizedBox(height: 8),
+    Row(children: [metric('۴۸', 'مشتریان فعال', Icons.people_alt_rounded), const SizedBox(width: 6),
+      metric('۳۴', 'آگهی فعال', Icons.campaign_rounded), const SizedBox(width: 6),
+      metric('۱۲۳', 'مجموع فایل‌ها', Icons.description_rounded), const SizedBox(width: 6),
+      metric('۲۴', 'معاملات تکمیل‌شده', Icons.verified_rounded)]),
+    const SizedBox(height: 15),
+    const Row(children: [Icon(Icons.bolt_rounded, color: C.gold), SizedBox(width: 7),
+      Text('دسترسی سریع', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800))]),
+    const SizedBox(height: 8),
+    GridView.count(shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), crossAxisCount: 3,
+      mainAxisSpacing: 8, crossAxisSpacing: 8, childAspectRatio: 1.12, children: [
+        quick('آگهی فروش', Icons.campaign_rounded, () => onNavigate(0)),
+        quick('ثبت سریع', Icons.add_box_rounded, () => onNavigate(1)),
+        quick('فایل‌ها', Icons.folder_open_rounded, () => onNavigate(2)),
+        quick('متقاضیان', Icons.groups_rounded, () => onNavigate(3)),
+        quick('کارها', Icons.task_alt_rounded, () => onNavigate(4)),
+        quick('منو', Icons.grid_view_rounded, onOpenDrawer)]),
+    const SizedBox(height: 14),
+    Container(padding: const EdgeInsets.all(13), decoration: cardDeco(r: 16),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+        const Row(children: [Icon(Icons.notifications_active_outlined, color: C.gold), Spacer(),
+          Text('پیگیری‌ها و یادآوری‌ها', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800))]),
+        const SizedBox(height: 9),
+        for (final item in const [
+          ('بازدید جدید از آگهی', '۲ ساعت پیش', Icons.campaign_rounded),
+          ('درخواست جدید مشتری', '۵ ساعت پیش', Icons.person_add_alt_1_rounded),
+          ('یادآوری قرار ملاقات', '۱ روز پیش', Icons.calendar_month_rounded),
+        ])
+          Container(margin: const EdgeInsets.only(bottom: 7), padding: const EdgeInsets.all(10), decoration: cardDeco(r: 11, fill: C.card2),
+            child: Row(children: [Text(item.$2, style: const TextStyle(color: C.sub, fontSize: 10)), const Spacer(),
+              Text(item.$1, style: const TextStyle(fontSize: 11)), const SizedBox(width: 8), Icon(item.$3, color: C.gold, size: 18)])),
+      ])),
+  ]));
+}
+
+class QuickRegisterPage extends StatefulWidget {
+  const QuickRegisterPage({super.key});
+  @override
+  State<QuickRegisterPage> createState() => _QuickRegisterPageState();
+}
+class _QuickRegisterPageState extends State<QuickRegisterPage> {
+  final title = TextEditingController(), price = TextEditingController(), area = TextEditingController();
+  String kind = 'آپارتمان', deal = 'فروش';
+  @override
+  void dispose() { title.dispose(); price.dispose(); area.dispose(); super.dispose(); }
+  @override
+  Widget build(BuildContext context) => SafeArea(child: ListView(padding: const EdgeInsets.all(16), children: [
+    const TopBar('ثبت سریع', trailing: Icons.note_add_rounded),
+    Container(padding: const EdgeInsets.all(15), decoration: cardDeco(r: 17), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      const GoldText('ثبت فایل جدید', size: 20), const SizedBox(height: 14),
+      DropdownButtonFormField<String>(value: deal, decoration: const InputDecoration(labelText: 'نوع معامله'),
+        items: const [DropdownMenuItem(value: 'فروش', child: Text('فروش')), DropdownMenuItem(value: 'اجاره', child: Text('اجاره'))],
+        onChanged: (v) => setState(() => deal = v ?? deal)),
+      const SizedBox(height: 8),
+      DropdownButtonFormField<String>(value: kind, decoration: const InputDecoration(labelText: 'نوع ملک'),
+        items: const ['آپارتمان','ویلا','زمین','مغازه','مستغلات'].map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(),
+        onChanged: (v) => setState(() => kind = v ?? kind)),
+      const SizedBox(height: 8), TextField(controller: title, decoration: const InputDecoration(labelText: 'عنوان / نشانی ملک')),
+      const SizedBox(height: 8), TextField(controller: area, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'متراژ (متر)')),
+      const SizedBox(height: 8), TextField(controller: price, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'قیمت (تومان)')),
+      const SizedBox(height: 16),
+      FilledButton.icon(style: FilledButton.styleFrom(backgroundColor: C.gold, foregroundColor: Colors.black),
+        onPressed: () {
+          if (title.text.trim().isEmpty || price.text.trim().isEmpty) {
+            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('عنوان و قیمت را وارد کنید'))); return;
+          }
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('ثبت اولیه انجام شد: ' + kind + ' / ' + deal)));
+          title.clear(); area.clear(); price.clear();
+        }, icon: const Icon(Icons.check_rounded), label: const Text('ثبت اطلاعات')),
+    ])),
+  ]));
+}
+
+class TasksPage extends StatefulWidget {
+  const TasksPage({super.key});
+  @override
+  State<TasksPage> createState() => _TasksPageState();
+}
+class _TasksPageState extends State<TasksPage> {
+  final done = <bool>[false, false, true, false, false];
+  final labels = const ['تماس با آقای رضایی', 'ملاقات با مستأجر', 'پیگیری سند', 'قرارداد فروش', 'پرداخت کمیسیون'];
+  @override
+  Widget build(BuildContext context) => SafeArea(child: Column(children: [
+    const TopBar('کارها', trailing: Icons.task_alt_rounded),
+    Expanded(child: ListView.builder(padding: const EdgeInsets.all(14), itemCount: labels.length,
+      itemBuilder: (context, i) => Container(margin: const EdgeInsets.only(bottom: 9), decoration: cardDeco(r: 13),
+        child: CheckboxListTile(value: done[i], onChanged: (v) => setState(() => done[i] = v ?? false),
+          activeColor: C.gold, checkColor: Colors.black, title: Text(labels[i], style: const TextStyle(fontSize: 13)),
+          subtitle: Text(i == 0 ? 'امروز · ۱۰:۳۰' : '۱۴۰۳/۰۹/' + fa(i + 3), style: const TextStyle(color: C.sub, fontSize: 11)),
+          secondary: const Icon(Icons.notifications_none_rounded, color: C.gold)))),
+    )),
+  ]));
+}
+
 class MobileShell extends StatefulWidget {
   const MobileShell({super.key});
   @override
   State<MobileShell> createState() => _MobileShellState();
 }
-
 class _MobileShellState extends State<MobileShell> {
-  int tab = 0;
-  static const pages = <Widget>[
-    SalesPage(), MapPage(), AdsPage(), ApplicantsPage(), AllFeaturesPage()
-  ];
-  static const navs = [
-    (Icons.home_rounded, 'خانه'),
-    (Icons.shield_outlined, 'فایل‌ها'),
-    null,
-    (Icons.campaign_outlined, 'آگهی‌ها'),
-    (Icons.person_outline_rounded, 'متقاضیان'),
-    (Icons.grid_view_rounded, 'امکانات'),
-  ];
-  // map nav index → page index
-  static const navToPage = [0, 1, -1, 2, 3, 4];
-
+  final scaffoldKey = GlobalKey<ScaffoldState>();
+  int tab = 5;
+  static const pages = <Widget>[AdsPage(), QuickRegisterPage(), FilesPage(), ApplicantsPage(), TasksPage()];
+  void select(int index) => setState(() => tab = index);
   @override
   Widget build(BuildContext context) => Scaffold(
-        drawer: AppDrawer(onSelect: (i) {
-          const m = {1: 0, 3: 3, 4: 2, 5: 1, 13: 4};
-          if (m.containsKey(i)) setState(() => tab = m[i]!);
-        }),
-        body: IndexedStack(index: tab, children: pages),
-        bottomNavigationBar: Container(
-          height: 74,
-          decoration: BoxDecoration(
-              color: Colors.black,
-              border: Border(top: BorderSide(color: C.border(.35)))),
-          child: Row(children: [
-            for (int i = 0; i < navs.length; i++)
-              Expanded(
-                child: navs[i] == null
-                    ? Center(
-                        child: Container(
-                          width: 52,
-                          height: 52,
-                          decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              gradient: goldGradient,
-                              boxShadow: [
-                                BoxShadow(
-                                    color: C.gold.withOpacity(.5), blurRadius: 14)
-                              ]),
-                          child: const Icon(Icons.add_rounded,
-                              color: Colors.black, size: 30),
-                        ),
-                      )
-                    : GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTap: () => setState(() => tab = navToPage[i]),
-                        child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(navs[i]!.$1,
-                                  color: tab == navToPage[i] ? C.goldLight : C.sub),
-                              const SizedBox(height: 3),
-                              Text(navs[i]!.$2,
-                                  style: TextStyle(
-                                      fontSize: 10.5,
-                                      color:
-                                          tab == navToPage[i] ? C.goldLight : C.sub)),
-                            ]),
-                      ),
-              ),
-          ]),
-        ),
-      );
+    key: scaffoldKey,
+    drawer: AppDrawer(onSelect: (i) {
+      const routes = <int, int>{1: 2, 2: 2, 3: 3, 4: 0, 5: 2, 6: 1, 7: 4, 8: 2, 9: 4, 10: 4, 11: 4, 12: 4};
+      if (i == 0 || i == 13) { setState(() => tab = 5); }
+      else if (routes.containsKey(i)) { setState(() => tab = routes[i]!); }
+    }),
+    body: tab == 5 ? HomeDashboard(onOpenDrawer: () => scaffoldKey.currentState?.openDrawer(), onNavigate: select)
+      : IndexedStack(index: tab, children: pages),
+    bottomNavigationBar: Container(height: 76,
+      decoration: BoxDecoration(color: Colors.black, border: Border(top: BorderSide(color: C.border(.4)))),
+      child: Row(children: [
+        navItem(0, Icons.campaign_outlined, 'آگهی فروش'),
+        navItem(1, Icons.add_box_rounded, 'ثبت سریع', prominent: true),
+        navItem(2, Icons.folder_open_rounded, 'فایل'),
+        navItem(3, Icons.groups_rounded, 'متقاضی'),
+        navItem(4, Icons.task_alt_rounded, 'کارها'),
+      ])),
+  );
+  Widget navItem(int index, IconData icon, String label, {bool prominent = false}) => Expanded(
+    child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => select(index),
+      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+        if (prominent)
+          Container(width: 42, height: 42, decoration: BoxDecoration(shape: BoxShape.circle, gradient: goldGradient,
+            boxShadow: [BoxShadow(color: C.gold.withOpacity(.4), blurRadius: 12)]),
+            child: Icon(icon, color: Colors.black, size: 25))
+        else Icon(icon, color: tab == index ? C.goldLight : C.sub, size: 22),
+        const SizedBox(height: 3),
+        Text(label, style: TextStyle(fontSize: 9, color: tab == index ? C.goldLight : C.sub, fontWeight: FontWeight.w600)),
+      ])),
+  );
 }
